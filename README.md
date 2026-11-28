@@ -192,7 +192,7 @@ What started as a simple reboot experiment had turned into an investigation of t
 
 The systemd workaround helped me narrow down the problem. But the actual goal was always to get the kernel to handle the hardware properly.
 
-I put my laptop through more than 200 reboot cycles, testing every code change with different Wi-Fi and Bluetooth state combinations.
+I put my laptop through more than 200 reboot cycles, testing every code change with different Wi-Fi and Bluetooth state combinations every time I made changes to the patch.
 
 And yes, this was my personal laptop. I didn't have a spare machine sitting around for testing. Every time I changed something, I had to risk breaking the very machine I used every day.
 
