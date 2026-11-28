@@ -139,20 +139,22 @@ mutex_unlock(&rtwdev->mutex);
 
 rtw_pci_disable_interrupt(rtwdev, rtwpci);
 ```
-
 I submitted this as my first patch (v1).
 
 During the review, Ping-Ke Shih, the rtw88 maintainer, suggested using the existing `rtw_enter_ips()` function instead of manually handling the power-down sequence.
 
 That made sense. The driver already had a mechanism for entering Idle Power Save (IPS), so there was no need to manually recreate parts of that sequence.
 
-Ping-Ke also asked me to investigate two existing commits related to Bluetooth USB suspend and PCI power cycling, and whether reverting either or both would change the behaviour.
+Ping-Ke also pointed me to two existing commits:
 
-He suggested reverting both commits or either one to check whether they made a difference. Instead, I tested the revised approach while keeping both commits intact.
+- `05202746ed70` ("rtw88: 8723d: Add shutdown callback to disable BT USB suspend"), which was intended to address the problem I encountered.
+- `44492e70adc8` ("rtw88: pci: Power cycle device during shutdown"), which introduced the PCI transition to `PCI_D3hot`.
 
-I then explained why I believed those commits alone did not properly power down the Wi-Fi MAC before the device entered PCI_D3hot.
+He suggested testing whether reverting either commit individually or both together would change the behaviour.
 
-I revised the patch to use `rtw_enter_ips()` before putting the PCI device into D3hot.
+I tested the revised approach while keeping both commits intact. I then explained how those commits handled USB suspend and PCI power cycling, and why I believed an explicit IPS transition was still needed to properly power down the Wi-Fi MAC before entering `PCI_D3hot`.
+
+Following his suggestion, I revised the patch to use `rtw_enter_ips()` before putting the PCI device into D3hot.
 
 The proposed sequence became:
 
