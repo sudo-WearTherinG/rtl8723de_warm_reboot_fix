@@ -146,9 +146,11 @@ During the review, Ping-Ke Shih, the rtw88 maintainer, suggested using the exist
 
 That made sense. The driver already had a mechanism for entering Idle Power Save (IPS), so there was no need to manually recreate parts of that sequence.
 
-He also asked me to investigate two existing commits related to Bluetooth USB suspend and PCI power cycling, and whether reverting either or both would change the behaviour.
+Ping-Ke also asked me to investigate two existing commits related to Bluetooth USB suspend and PCI power cycling, and whether reverting either or both would change the behaviour.
 
-I tested the revised approach while keeping both commits intact. I then explained why I believed those changes alone weren't addressing the Wi-Fi MAC power-down sequence.
+He suggested reverting both commits or either one to check whether they made a difference. Instead, I tested the revised approach while keeping both commits intact.
+
+I then explained why I believed those commits alone did not properly power down the Wi-Fi MAC before the device entered PCI_D3hot.
 
 I revised the patch to use `rtw_enter_ips()` before putting the PCI device into D3hot.
 
