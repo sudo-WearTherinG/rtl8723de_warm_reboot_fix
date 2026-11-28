@@ -170,7 +170,13 @@ Look how sexy that code looks. That became the basis of my Wi-Fi driver-level pa
 
 I tested this alongside my Bluetooth shutdown/autosuspend patch, since both interfaces share the same hardware and their shutdown behaviour could affect each other.
 
-I tested three scenarios: a cold boot, a warm reboot with both Wi-Fi and Bluetooth enabled, and a warm reboot after turning Bluetooth off mid-session while keeping Wi-Fi enabled.
+I tested three scenarios, performing three consecutive test runs for each:
+
+- Cold boot: Wi-Fi and Bluetooth both working.
+- Warm reboot with Wi-Fi and Bluetooth enabled.
+- Warm reboot after turning Bluetooth off mid-session while keeping Wi-Fi enabled.
+
+This resulted in 9 planned test runs. Due to unexpected power cuts during testing, I had to repeat some tests, bringing the total to 13 reboots.
 
 All three worked. I also checked that the previous `-16` MAC power-on timeout and `-71` USB enumeration error were gone.
 
